@@ -8,6 +8,11 @@ if(isset($_COOKIE['user_id'])){
    $user_id = '';
 }
 
+// Show a message after successful registration
+if(isset($_GET['registered'])){
+   $message[] = 'Registration successful! Please login.';
+}
+
 if(isset($_POST['submit'])){
 
    $email = $_POST['email'];

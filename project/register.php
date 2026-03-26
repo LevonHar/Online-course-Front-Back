@@ -40,15 +40,13 @@ if(isset($_POST['submit'])){
          $insert_user = $conn->prepare("INSERT INTO `users`(id, name, email, password, image) VALUES(?,?,?,?,?)");
          $insert_user->execute([$id, $name, $email, $cpass, $rename]);
          move_uploaded_file($image_tmp_name, $image_folder);
-         
-         $verify_user = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND password = ? LIMIT 1");
-         $verify_user->execute([$email, $pass]);
-         $row = $verify_user->fetch(PDO::FETCH_ASSOC);
-         
-         if($verify_user->rowCount() > 0){
-            setcookie('user_id', $row['id'], time() + 60*60*24*30, '/');
-            header('location:home.php');
-         }
+
+        // After registration, go back to login page.
+        // (We do not auto-login here, but we clear any existing cookie
+        // so the user can log in to the newly created account.)
+        setcookie('user_id', '', time() - 3600, '/');
+        header('location:login.php?registered=1');
+        exit;
       }
    }
 
